@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>风铃沙海 · LES DUNES D'EDENA</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%23fcf6ea'/%3E%3Cpath d='M16 4 L28 16 L16 28 L4 16 Z' fill='none' stroke='%232d2233' stroke-width='2'/%3E%3Ccircle cx='16' cy='16' r='3.5' fill='%23dc7859'/%3E%3C/svg%3E" />
+  <link rel="stylesheet" href="./styles.css?v=6" />
+  <script type="importmap">
+  {
+    "imports": {
+      "three": "./vendor/three.module.min.js",
+      "./src/architecture.js": "./src/architecture.js?v=6",
+      "./src/assets.js": "./src/assets.js?v=6",
+      "./src/audio.js": "./src/audio.js?v=6",
+      "./src/cover_art.js": "./src/cover_art.js?v=6",
+      "./src/desert_rocks.js": "./src/desert_rocks.js?v=6",
+      "./src/foliage.js": "./src/foliage.js?v=6",
+      "./src/grass.js": "./src/grass.js?v=6",
+      "./src/main.js": "./src/main.js?v=6",
+      "./src/npcs.js": "./src/npcs.js?v=6",
+      "./src/oasis_props.js": "./src/oasis_props.js?v=6",
+      "./src/palettes.js": "./src/palettes.js?v=6",
+      "./src/physics.js": "./src/physics.js?v=6",
+      "./src/player.js": "./src/player.js?v=6",
+      "./src/shaders.js": "./src/shaders.js?v=6",
+      "./src/terrain.js": "./src/terrain.js?v=6",
+      "./src/vfx.js": "./src/vfx.js?v=6",
+      "./src/world.js": "./src/world.js?v=6"
+    }
+  }
+  </script>
+</head>
+<body data-palette="morning" data-mode="title">
+  <!-- Fullscreen WebGL Canvas Host -->
+  <canvas id="scene-canvas"></canvas>
+
+  <!-- Bande Dessinée Cream Paper Frame Overlay (Photo Mode) -->
+  <div id="bd-frame" class="bd-frame" aria-hidden="true">
+    <div class="bd-frame-inner">
+      <div class="bd-frame-caption">
+        <span class="bd-caption-left" id="bd-caption-left">PLANCHE I · LES DUNES D'EDENA</span>
+        <span class="bd-caption-right" id="bd-caption-right">晨曦砂金 · ÉDENA AUBE</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Opening Gallery Title Overlay -->
+  <section id="title-overlay" class="title-overlay" aria-label="开场标题">
+    <div class="binding" aria-hidden="true">
+      <svg width="0" height="0"><defs>
+        <g id="engraving" fill="none" stroke="currentColor">
+          <path d="M0 68V0H68 M5 46V18Q18 18 18 5H46 M0 0L24 24 M9 33L13 37L9 41L5 37Z M33 9L37 5L41 9L37 13Z"/>
+          <circle cx="24" cy="24" r="3"/>
+        </g>
+      </defs></svg>
+      <svg class="corner"><use href="#engraving"/></svg><svg class="corner"><use href="#engraving"/></svg>
+      <svg class="corner"><use href="#engraving"/></svg><svg class="corner"><use href="#engraving"/></svg>
+      <div class="edition">
+        <span>ÉDITION INTÉGRALE · PLANCHE I</span>
+        <svg width="152" height="84" viewBox="-76 -42 152 84" fill="none" stroke="currentColor" stroke-width=".9">
+          <path d="M-76 0H76M0-41V41M-49 0l6-3 6 3-6 3Z M49 0l-6-3-6 3 6 3Z"/>
+          <circle r="32" fill="#fff1cf" fill-opacity=".83"/><circle r="29" stroke-dasharray="1 3"/>
+          <g class="astrolabe"><ellipse rx="23" ry="12" transform="rotate(-32)"/>
+            <path d="M0-29L5-5 29 0 5 5 0 29-5 5-29 0-5-5Z" fill="#d49148"/>
+            <circle cx="-17" cy="8" r="3" fill="#fff6dc"/>
+          </g>
+          <circle r="10" fill="#fff2d0"/><path d="M1-10A10 10 0 0 0 1 10Q-9 0 1-10Z" fill="currentColor"/>
+          <circle cx="3" r="3" fill="#c65d36"/>
+        </svg>
+        <span>LES DUNES D'EDENA · 1975–2026</span>
+      </div>
+    </div>
+    <div class="title-card">
+      <div class="orbit" aria-hidden="true">
+        <svg width="102" height="46" viewBox="0 0 102 46" fill="none" stroke="currentColor">
+          <path d="M14 13a10 10 0 1 0 7 16Q6 29 14 13Z" fill="currentColor"/>
+          <circle cx="51" cy="23" r="16" fill="#e5a262"/>
+          <path d="M36 18Q47 23 63 12M39 34Q56 34 67 23M83 23h14m-7-7v14"/>
+          <ellipse cx="51" cy="23" rx="30" ry="5" transform="rotate(-19 51 23)"/>
+          <circle cx="77" cy="7" r="2" fill="currentColor"/>
+        </svg>
+      </div>
+      <h1>风铃沙海</h1>
+      <p lang="fr">LES DUNES D'EDENA</p>
+      <div class="verse">循着风铃，驶向云海尽头。</div>
+      <button id="btn-start" type="button">启程漫游
+        <svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" aria-hidden="true">
+          <circle cx="16" cy="10" r="9"/><path d="M1 10L16 6 31 10 16 14Z M1 10H31" fill="currentColor" fill-opacity=".45"/>
+        </svg>
+      </button>
+      <small>[ Enter / Space ]</small>
+    </div>
+    <ol class="atlas" aria-label="卷内地标">
+      <li>翡翠绿洲</li><li>星盘圣殿</li><li>日晷渡槽</li><li>巨兽肋骨</li><li>云门圣坛</li>
+    </ol>
+  </section>
+
+  <!-- Minimalist Exploration HUD -->
+  <header id="hud" class="hud" aria-label="漫游界面">
+    <!-- Top Left: 5 Hand-drawn Diamond Tower Emblems + Starlight Motes -->
+    <div class="hud-left">
+      <div class="tower-emblems" id="tower-emblems" title="古风铃共鸣塔">
+        <!-- Populated dynamically with 5 crisp SVG diamonds -->
+      </div>
+      <div class="mote-counter" title="星尘收集">
+        <svg viewBox="0 0 20 20" width="14" height="14" aria-hidden="true">
+          <path d="M10 1.5 L12.2 7.8 L18.5 10 L12.2 12.2 L10 18.5 L7.8 12.2 L1.5 10 L7.8 7.8 Z" fill="currentColor" />
+        </svg>
+        <span id="mote-count">0</span>
+        <span class="mote-sep">/</span>
+        <span id="mote-total">45</span>
+      </div>
+    </div>
+
+    <div id="mode-chip">风帆滑翔 · F 下船</div>
+    <div id="compass-bar" hidden aria-label="探索罗盘">
+      <div id="bearings" aria-hidden="true"></div>
+      <div id="bearing-label" hidden></div>
+    </div>
+    <!-- Top Right: 4 Time-of-Day Palettes + Utility Icons -->
+    <div class="hud-right">
+      <nav class="palette-bar" aria-label="晨昏色板">
+        <button class="palette-btn active" data-palette-btn="morning" type="button" title="晨曦砂金 (1)">晨曦</button>
+        <button class="palette-btn" data-palette-btn="noon" type="button" title="晴昼碧穹 (2)">晴昼</button>
+        <button class="palette-btn" data-palette-btn="dusk" type="button" title="玫瑰暮色 (3)">暮色</button>
+        <button class="palette-btn" data-palette-btn="night" type="button" title="星穹秘夜 (4)">星夜</button>
+      </nav>
+      <div class="tool-bar">
+        <button id="btn-mute" class="icon-btn" type="button" title="音景开关 (M)" aria-label="音景开关">
+          <svg id="icon-sound-on" viewBox="0 0 20 20" width="16" height="16">
+            <path d="M3 8.2 H6.4 L10.8 4.4 V15.6 L6.4 11.8 H3 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M13.6 7.2 C14.8 8.4 14.8 11.6 13.6 12.8 M15.8 5.2 C18 7.5 18 12.5 15.8 14.8" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+          </svg>
+          <svg id="icon-sound-off" viewBox="0 0 20 20" width="16" height="16" class="hidden">
+            <path d="M3 8.2 H6.4 L10.8 4.4 V15.6 L6.4 11.8 H3 Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round" />
+            <path d="M13.5 7.5 L17.5 12.5 M17.5 7.5 L13.5 12.5" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" />
+          </svg>
+        </button>
+        <button id="btn-photo" class="icon-btn" type="button" title="法漫拍照模式 (P)" aria-label="法漫拍照模式">
+          <svg viewBox="0 0 20 20" width="16" height="16">
+            <rect x="2.5" y="5.5" width="15" height="10.5" rx="2" fill="none" stroke="currentColor" stroke-width="1.4" />
+            <path d="M7 5.5 L8.3 3.5 H11.7 L13 5.5" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round" />
+            <circle cx="10" cy="10.7" r="2.7" fill="none" stroke="currentColor" stroke-width="1.4" />
+          </svg>
+        </button>
+        <button id="btn-help" class="icon-btn" type="button" title="操作提示 (H)" aria-label="操作提示">
+          <svg viewBox="0 0 20 20" width="16" height="16">
+            <circle cx="10" cy="10" r="7.2" fill="none" stroke="currentColor" stroke-width="1.35" />
+            <path d="M8.4 7.7 C8.6 6.7 9.4 6.2 10.3 6.2 C11.4 6.2 12.1 6.9 12.1 7.8 C12.1 8.9 10.9 9.2 10.2 9.9 C10 10.1 9.9 10.5 9.9 11.0" fill="none" stroke="currentColor" stroke-width="1.35" stroke-linecap="round" />
+            <circle cx="9.9" cy="13.6" r="0.85" fill="currentColor" />
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Collapsible Controls Legend (H) -->
+    <aside id="help-panel" class="help-panel" aria-label="操作指南">
+      <div class="help-row"><kbd>W A S D</kbd><span>沙海压弯滑行</span></div>
+      <div class="help-row"><kbd>Space</kbd><span>跃起 · 空中长按滑翔</span></div>
+      <div class="help-row"><kbd>Shift</kbd><span>乘风加速</span></div>
+      <div class="help-row"><kbd>E</kbd><span>共鸣风铃 / 交谈 / 继续</span></div>
+      <div class="help-row"><kbd>F</kbd><span>下船徒步 / 登艇启航</span></div>
+      <div class="help-row"><kbd>G</kbd><span>召回悬浮风帆艇</span></div>
+      <div class="help-row"><kbd>拖拽 / 滚轮</kbd><span>环视构图 / 缩放</span></div>
+      <div class="help-row"><kbd>1-4</kbd><span>切换晨昏色板</span></div>
+      <div class="help-row"><kbd>P</kbd><span>法漫拍照与裱框导出</span></div>
+    </aside>
+  </header>
+
+  <div class="encounter">
+    <div id="action-prompt" hidden><kbd></kbd><span></span></div>
+    <section id="npc-dialogue" hidden aria-live="polite">
+      <h2></h2><i></i>
+      <p></p>
+      <footer><span id="pages"></span><button type="button">[ E / 点击 ] 继续</button> · <button id="end-talk" type="button">[ Esc ] 结束</button></footer>
+    </section>
+  </div>
+  <!-- Single-line Poetic Notification / Interactive Tower Prompt (Bottom Center) -->
+  <div id="poetic-toast" class="poetic-toast" aria-live="polite">
+    <span class="toast-rule"></span>
+    <span id="toast-text" class="toast-text"></span>
+    <span class="toast-rule"></span>
+  </div>
+
+  <button id="tower-prompt" class="tower-prompt" type="button">
+    <span class="prompt-key">E</span>
+    <span id="tower-prompt-text">敲响共鸣风铃 · 点亮晨风观台</span>
+  </button>
+
+  <!-- Bande Dessinée Photo Mode Studio Bar -->
+  <section id="photo-panel" class="photo-panel" aria-label="法漫拍照工坊">
+    <div class="photo-bar">
+      <div class="photo-group">
+        <span class="photo-label">构图</span>
+        <div class="segmented" id="photo-presets">
+          <button class="seg-btn active" data-preset="free" type="button">自由</button>
+          <button class="seg-btn" data-preset="low-wide" type="button">低机位广角</button>
+          <button class="seg-btn" data-preset="closeup" type="button">旅人特写</button>
+          <button class="seg-btn" data-preset="aerial" type="button">云端俯瞰</button>
+        </div>
+      </div>
+
+      <div class="photo-divider"></div>
+
+      <div class="photo-group">
+        <span class="photo-label">色板</span>
+        <div class="segmented" id="photo-palettes">
+          <button class="seg-btn active" data-palette-btn="morning" type="button">晨曦</button>
+          <button class="seg-btn" data-palette-btn="noon" type="button">晴昼</button>
+          <button class="seg-btn" data-palette-btn="dusk" type="button">暮色</button>
+          <button class="seg-btn" data-palette-btn="night" type="button">星夜</button>
+        </div>
+      </div>
+
+      <div class="photo-divider"></div>
+
+      <div class="photo-sliders">
+        <label class="slider-item">
+          <span>墨线</span>
+          <input id="slider-ink" type="range" min="0" max="1.65" step="0.05" value="1.0" />
+        </label>
+        <label class="slider-item">
+          <span>排线</span>
+          <input id="slider-hatch" type="range" min="0" max="1.8" step="0.05" value="1.0" />
+        </label>
+      </div>
+
+      <div class="photo-divider"></div>
+
+      <div class="photo-actions">
+        <button id="btn-frame-toggle" class="pill-btn" type="button">法漫裱框</button>
+        <button id="btn-export-png" class="pill-btn primary" type="button">导出 PNG</button>
+        <button id="btn-exit-photo" class="pill-btn ghost" type="button" title="返回漫游 (Esc)">返回</button>
+      </div>
+    </div>
+  </section>
+
+  <script type="module" src="./src/main.js?v=6"></script>
+</body>
+</html>
