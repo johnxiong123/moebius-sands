@@ -268,19 +268,18 @@ export class HealingAudio {
   }
 
   _drops(t, count, scale) {
+    // Soft broadband micro-droplet taps (no cartoon sine chirps).
     for (let i = 0; i < count; i++) {
-      const f = random(680, 1250);
       this._voice(
-        null,
-        f,
-        random(0.024, 0.048) * scale,
-        0.004,
-        0.022,
-        t + 0.03 + (0.2 * (i + Math.random())) / count,
-        this.shimmerIn,
+        this.spray,
+        random(1400, 2600),
+        random(0.012, 0.024) * scale,
+        0.008,
+        0.045,
+        t + 0.04 + (0.24 * (i + Math.random())) / Math.max(1, count),
+        this.master,
         'bandpass',
-        1,
-        1180 + (f - 680) * 1.35,
+        2.4,
       );
     }
   }
@@ -289,11 +288,12 @@ export class HealingAudio {
     if (!this.initialized || this.muted) return;
     const t = this.ctx.currentTime,
       k = unit(strength);
-    if (t - (this.lastSplash ?? -Infinity) < 0.14) return;
+    if (t - (this.lastSplash ?? -Infinity) < 0.38) return;
     this.lastSplash = t;
-    this._voice(this.pink, 180 + 240 * k, 0.35 + 0.68 * k, 0.022, 0.25, t, this.master, 'lowpass');
-    this._voice(this.spray, 1600 + 3000 * k, 0.065 + 0.19 * k, 0.035, 0.4, t);
-    this._drops(t, 3 + Math.round(3 * k), 1);
+    // Silky low-mid water swell + gentle mist tail (soft attack, zero harsh buzz).
+    this._voice(this.pink, 260 + 180 * k, 0.11 + 0.16 * k, 0.055, 0.34, t, this.master, 'lowpass', 0.7);
+    this._voice(this.spray, 850 + 900 * k, 0.028 + 0.055 * k, 0.065, 0.42, t, this.master, 'bandpass', 0.9);
+    if (k > 0.35) this._drops(t, 2, 0.7 * k);
   }
 
   playCollisionImpact(surfaceType = 'stone', strength = 0.5) {
